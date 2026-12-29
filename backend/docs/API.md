@@ -551,3 +551,54 @@ curl -X POST http://localhost:5000/api/sos/trigger \
   -H "Content-Type: application/json" \
   -d '{"latitude":28.6139,"longitude":77.2090}'
 ```
+## Safety Score
+
+### GET /api/safety-score
+
+Calculates a safety score (0-100) for a given location, based on current risk factors. Requires authentication.
+
+**Query Parameters:**
+| Param | Type | Required | Description |
+|-------|------|----------|--------------|
+| lat   | number | Yes | Latitude of the location |
+| lng   | number | Yes | Longitude of the location |
+
+**Headers:**
+```
+Authorization: Bearer [token]
+```
+
+**Example Request:**
+```bash
+curl -X GET "http://localhost:5000/api/safety-score?lat=40.7128&lng=-74.0060" \
+  -H "Authorization: Bearer [token]"
+```
+
+**Success Response (200):**
+```json
+{
+  "success": true,
+  "score": 100,
+  "riskLevel": "safe",
+  "factors": [
+    {
+      "type": "time_of_day",
+      "impact": 0,
+      "description": "Daytime hours (7 AM - 8 PM) carry no additional risk"
+    }
+  ],
+  "calculatedAt": "2026-12-29T08:02:34.313Z"
+}
+```
+
+**Error Responses:**
+- `400 Bad Request` — missing or invalid `lat`/`lng`
+  ```json
+  { "success": false, "error": "lat and lng query params are required" }
+  ```
+- `401 Unauthorized` — missing/invalid token
+- `500 Server Error` — unexpected server error
+
+**Notes:**
+- Currently the score is based only on time-of-day risk. A future update will add a factor based on nearby community safety reports.
+- Each calculation is saved to the database (`SafetyScore` collection) for history tracking.
