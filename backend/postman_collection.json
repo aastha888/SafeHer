@@ -124,6 +124,16 @@
         {
           "name": "Get Contact",
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_1dyh}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -142,17 +152,27 @@
         {
           "name": "Delete Contact",
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_1dyh}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "DELETE",
             "header": [],
             "url": {
-              "raw": "{{base_url}}/api/contacts/6ac7bfd26d343d224b376e7c",
+              "raw": "{{base_url}}/api/contacts/6ac9446c605d97da51b1d029",
               "host": [
                 "{{base_url}}"
               ],
               "path": [
                 "api",
                 "contacts",
-                "6ac7bfd26d343d224b376e7c"
+                "6ac9446c605d97da51b1d029"
               ]
             }
           },
@@ -232,6 +252,16 @@
         {
           "name": "Cancel SOS",
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_1dyh}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "POST",
             "header": [],
             "body": {
@@ -261,6 +291,16 @@
         {
           "name": "Resolve SOS",
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_1dyh}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "POST",
             "header": [],
             "body": {
@@ -290,6 +330,16 @@
         {
           "name": "Get Active SOS",
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_1dyh}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -309,6 +359,16 @@
         {
           "name": "SOS History",
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_1dyh}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "GET",
             "header": [],
             "url": {
@@ -328,17 +388,27 @@
         {
           "name": "Get SOS By ID",
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_1dyh}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{base_url}}/api/sos/{{alertId}}",
+              "raw": "{{base_url}}/api/sos/6ac8b7c7663eab2295613e35",
               "host": [
                 "{{base_url}}"
               ],
               "path": [
                 "api",
                 "sos",
-                "{{alertId}}"
+                "6ac8b7c7663eab2295613e35"
               ]
             }
           },
@@ -384,6 +454,57 @@
           "response": []
         }
       ]
+    },
+    {
+      "name": "Get Safety Score",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/safety-score?lat=40.7128&lng=-74.0060",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "safety-score"
+          ],
+          "query": [
+            {
+              "key": "lat",
+              "value": "40.7128"
+            },
+            {
+              "key": "lng",
+              "value": "-74.0060"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
     }
   ],
   "auth": {
@@ -400,6 +521,10 @@
     {
       "key": "base_url",
       "value": "http://localhost:5000/api"
+    },
+    {
+      "key": "json_web_token_1dyh",
+      "secret": true
     },
     {
       "key": "token",
