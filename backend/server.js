@@ -9,6 +9,7 @@ const userRoutes = require('./routes/users');
 const locationRoutes = require('./routes/locations');
 const sosRoutes = require('./routes/sos');
 const deviceRoutes = require('./routes/devices');
+const safetyScoreRoutes = require('./routes/safetyScore');
 
 // Connect to MongoDB
 connectDB();
@@ -41,6 +42,8 @@ app.use('/api/sos', sosRoutes);
 
 // Device routes (push notification tokens)
 app.use('/api/devices', deviceRoutes);
+
+app.use('/api/safety-score', safetyScoreRoutes);
 
 // Temporary test route to verify JWT middleware
 app.get('/test-auth', authenticate, (req, res) => {
